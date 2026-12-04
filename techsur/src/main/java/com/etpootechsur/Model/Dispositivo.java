@@ -67,4 +67,5 @@ public abstract class Dispositivo {
 
     public abstract double calcularPresupuestoReparacion();
     public abstract String getTipoDispositivo();
+    public abstract String getDetalles();
 }
