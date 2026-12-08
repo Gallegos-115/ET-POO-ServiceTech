@@ -1,6 +1,8 @@
 package com.etpootechsur.Model;
 
-public abstract class Dispositivo {
+import com.etpootechsur.Interfaz.GarantiaReparable;
+
+public abstract class Dispositivo implements GarantiaReparable{
     private String Id;
     private String Marca;
     private String Modelo;

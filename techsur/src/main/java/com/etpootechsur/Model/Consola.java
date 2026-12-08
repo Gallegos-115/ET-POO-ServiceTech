@@ -54,4 +54,22 @@ public class Consola extends Dispositivo {
         String lector = TieneLectorDisco ? "Con lector" : "Digital";
         return  "Generación: " + getGeneracion() + " | " + lector + " | Mandos: " + getMandosIncluidos();
     }
+
+    @Override 
+    public int obtenerDiaGatantia(){
+        if("Entrado".equalsIgnoreCase(getEstado())){
+            if (TieneLectorDisco !=null && TieneLectorDisco) {
+                return 60;
+            }
+            return 45;
+        }
+        return 0;
+    }
+
+    @Override 
+    public String GenerarResumenGarantia(){
+        return "ID" + getId() + " | " + getTipoDispositivo() + " " + getMarca() + " " + getModelo() 
+        + " (" + getGeneracion() + ") - Garantía: " + obtenerDiaGatantia() 
+        + "Días - total: $" + (int) calcularPresupuestoReparacion();
+    }
 }

@@ -55,4 +55,22 @@ public class Smartphone extends Dispositivo {
         String red5G = Soporte5G ? "Sí" : "NO";
         return "Almcanamiento: " + getAlmacenamiento() + " GB | " + " Batería: " + getEstadoBaeriaPorcentaje() + "% | 5G: " + red5G;
     }
+
+    @Override 
+    public int obtenerDiaGatantia(){
+        if ("Entragado".equalsIgnoreCase(getEstado())) {
+            if (Soporte5G != null && Soporte5G) {
+                return 60;
+            }
+            return 30;
+        }
+        return 0;
+    }
+
+    @Override 
+    public String GenerarResumenGarantia(){
+        return "ID" + getId() + " | " + getTipoDispositivo() + " " + getMarca() + " " + getModelo() 
+        + " (" + Almacenamiento + "GB, Bateria: " + getEstadoBaeriaPorcentaje() + "%) - Garantía: " + obtenerDiaGatantia() 
+        + "Días - total: $" + (int) calcularPresupuestoReparacion();
+    }
 }

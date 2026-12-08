@@ -54,5 +54,19 @@ public class Notebook extends Dispositivo {
         return "Pantalla: " + getPulgadasPantalla() + " | " + "Ram (Gb): " + getRamGB() + " | " + "Almacenamiento: " + getTipoDeAlmacencamiento();
     }
 
+    @Override 
+    public int obtenerDiaGatantia(){
+        if("Entragado".equalsIgnoreCase(getEstado())){
+            return RamGB >= 16 ? 90 : 60;
+        }
+        return 0;
+    }
+
+    @Override 
+    public String GenerarResumenGarantia(){
+        return "ID" + getId() + " | " + getTipoDispositivo() + " " + getMarca() + " " + getModelo() 
+        + " (" + RamGB + "GB, " + TipoDeAlmacencamiento + ") - Garantía: " + obtenerDiaGatantia() 
+        + "Días - total: $" + (int) calcularPresupuestoReparacion();
+    }
 
 }
