@@ -1,13 +1,16 @@
 package com.etpootechsur.Dao;
 
-import com.etpootechsur.ConexionDB.ConexionTechSur;
-import com.etpootechsur.Model.*;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+
+import com.etpootechsur.ConexionDB.ConexionTechSur;
+import com.etpootechsur.Model.Consola;
+import com.etpootechsur.Model.Dispositivo;
+import com.etpootechsur.Model.Notebook;
+import com.etpootechsur.Model.Smartphone;
 
 public class DaoDispositivo {
 

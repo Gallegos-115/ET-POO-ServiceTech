@@ -1,15 +1,15 @@
 package com.etpootechsur.Controlador;
 
+import java.util.ArrayList;
+
 import com.etpootechsur.Dao.DaoCliente;
 import com.etpootechsur.Model.Cliente;
 
-import java.util.ArrayList;
-
 public class ControllerCliente {
-    private DaoCliente clienteDAO;
+    private DaoCliente daoCliente;
 
-    public ClienteController() {
-        this.clienteDAO = new ClienteDAO();
+    public void ClienteController() {
+        this.daoCliente = new DaoCliente();
     }
 
     public boolean registrarCliente(String rut, String nombre, String apellidoPaterno,
@@ -19,11 +19,11 @@ public class ControllerCliente {
         }
         Cliente nuevo = new Cliente(rut.trim(), nombre.trim(), apellidoPaterno.trim(), apellidoMaterno,
                 telefono.trim(), correo.trim(), correoRespaldo);
-        return clienteDAO.guardar(nuevo);
+        return daoCliente.guardar(nuevo);
     }
 
     public ArrayList<Cliente> obtenerClientes() {
-        return clienteDAO.obtenerTodos();
+        return daoCliente.obtenerTodos();
     }
 
     public boolean actualizarCliente(String rut, String nombre, String apellidoPaterno,
@@ -33,14 +33,14 @@ public class ControllerCliente {
         }
         Cliente editado = new Cliente(rut.trim(), nombre.trim(), apellidoPaterno.trim(), apellidoMaterno,
                 telefono.trim(), correo.trim(), correoRespaldo);
-        return clienteDAO.actualizar(editado);
+        return daoCliente.actualizar(editado);
     }
 
     public boolean eliminarCliente(String rut) {
         if (rut == null || rut.isBlank()) {
             return false;
         }
-        return clienteDAO.eliminar(rut);
+        return daoCliente.eliminar(rut);
     }
 
     private boolean datosValidos(String rut, String nombre, String apellidoPaterno,

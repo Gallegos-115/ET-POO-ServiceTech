@@ -1,13 +1,13 @@
-package com.etpootechsur.DAO;
-
-import com.etpootechsur.DataBase.ConexionTechSur;
-import com.etpootechsur.Model.Cliente;
+package com.etpootechsur.Dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+
+import com.etpootechsur.ConexionDB.ConexionTechSur;
+import com.etpootechsur.Model.Cliente;
 
 public class DaoCliente {
 
@@ -21,9 +21,9 @@ public class DaoCliente {
             ps.setString(1, c.getRut());
             ps.setString(2, c.getNombre());
             ps.setString(3, c.getApellidoPaterno());
-            ps.setString(4, c.getApellidoMaterno());
+            ps.setString(4, c.getApellidoPaterno());
             ps.setString(5, c.getTelefono());
-            ps.setString(6, c.getCorreo());
+            ps.setString(6, c.getCorreoPrincipal());
             ps.setString(7, c.getCorreoRespaldo());
             return ps.executeUpdate() > 0;
 
@@ -37,7 +37,7 @@ public class DaoCliente {
         ArrayList<Cliente> lista = new ArrayList<>();
         String sql = "SELECT * FROM CLIENTE ORDER BY rut";
 
-        try (Connection conn = ConexionTechSur.obtenerconexion();
+        try (Connection conn = ConexionTechSur.obtenerConexion();
                 PreparedStatement ps = conn.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
 
@@ -57,14 +57,14 @@ public class DaoCliente {
         String sql = "UPDATE CLIENTE SET nombre = ?, apellidopaterno = ?, apellidomaterno = ?, "
                 + "telefono = ?, correo = ?, correorespaldo = ? WHERE rut = ?";
 
-        try (Connection conn = ConexionTechSur.obtenerconexion();
+        try (Connection conn = ConexionTechSur.obtenerConexion();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, c.getNombre());
             ps.setString(2, c.getApellidoPaterno());
-            ps.setString(3, c.getApellidoMaterno());
+            ps.setString(3, c.getApelldidoMaterno());
             ps.setString(4, c.getTelefono());
-            ps.setString(5, c.getCorreo());
+            ps.setString(5, c.getCorreoPrincipal());
             ps.setString(6, c.getCorreoRespaldo());
             ps.setString(7, c.getRut());
             return ps.executeUpdate() > 0;
@@ -78,7 +78,7 @@ public class DaoCliente {
     public boolean eliminar(String rut) {
         String sql = "DELETE FROM CLIENTE WHERE rut = ?";
 
-        try (Connection conn = ConexionTechSur.obtenerconexion();
+        try (Connection conn = ConexionTechSur.obtenerConexion();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, rut);
