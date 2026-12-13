@@ -138,27 +138,27 @@ public class TechSurView  extends VBox{
             grid.setVgap(8);
             grid.setStyle("-fx-background-color: #1A202C; -fx-background-radius: 6;");
 
-            grid.add(new Label("Tipo:"), 0, 0);
+            grid.add(etiquetaClara("Tipo:"), 0, 0);
             grid.add(cmbTipo, 1, 0);
-            grid.add(new Label("ID: "), 2, 0);
+            grid.add(etiquetaClara("ID:"), 2, 0);
             grid.add(txtId, 3, 0);
             
-            grid.add(new Label("Marca:"), 0, 1);
+            grid.add(etiquetaClara("Marca:"), 0, 1);
             grid.add(txtMarca, 1, 1);
-            grid.add(new Label("Modelo:"), 2, 1);
+            grid.add(etiquetaClara("Modelo:"), 2, 1);
             grid.add(txtModelo, 3, 1);
 
-            grid.add(new Label("Año:"), 0, 2);
+            grid.add(etiquetaClara("Año:"), 0, 2);
             grid.add(txtanio, 1, 2);
-            grid.add(new Label("Estado:"), 2, 2);
+            grid.add(etiquetaClara("Estado:"), 2, 2);
             grid.add(cmbEstado, 3, 2);
 
-            grid.add(new Label("Costo base:"), 0, 3);
+            grid.add(etiquetaClara("Costo base"), 0, 3);
             grid.add(txtCostoBase, 1, 3);
 
-            Label lblExtra1 = new Label("Generación");
-            Label lblExtra2 = new Label("Mandos");
-            Label lblExtra3 = new Label("Lector");
+            Label lblExtra1 = etiquetaClara("Generación");
+            Label lblExtra2 = etiquetaClara("Mandos");
+            Label lblExtra3 = etiquetaClara("Lector");
 
             grid.add(lblExtra1, 0, 4);
             grid.add(txtGeneracion, 1, 4);
@@ -337,6 +337,9 @@ public class TechSurView  extends VBox{
                     mostrarAlerta(Alert.AlertType.WARNING, "Seleecione un dispositvo para eliminar");
                     return;
                 }
+                if ("Entregado".equals(normalizarEstado(seleccion.getEstado()))) {
+                    mostrarAlerta(Alert.AlertType.ERROR, "No se puede eliminar un dispositivo en estado 'Entregado'.");
+                }
                 if (controllerDispositivo.EliminarDispositivos(seleccion)) {
                     refrescarDispositivos();
                 }else{
@@ -350,13 +353,14 @@ public class TechSurView  extends VBox{
             HBox acciones = new HBox(8, btnGuardar, BtnEstado, btnAvanzarEstado ,btnPresupuesto, btnEliminar, btnRefrescar);
             barraFiltro.setAlignment(Pos.CENTER_LEFT);
 
+            listarDipositivos.setStyle("-fx-background-color: #1A202C; -fx-control-inner-background: #1A202C;");
             listarDipositivos.setCellFactory(lv -> new ListCell<>(){
                 @Override
                 protected void updateItem(Dispositivo item, boolean empty){
                     super.updateItem(item, empty);
                     if (empty || item == null) {
                         setText(null);
-                        setStyle("-fx-background-color: transparent;");
+                        setStyle("-fx-background-color: #1A202C;");
                     }else{
                         String estadoNormal = normalizarEstado(item.getEstado());
                         String colorHex = colorPorEstado(estadoNormal);
@@ -392,7 +396,7 @@ public class TechSurView  extends VBox{
 
     private Label etiquetaClara(String texto){
         Label lbl = new Label(texto);
-        lbl.setStyle("-fx-text-fill: #E2E8F0; -fx-font-weight: bold;");
+        lbl.setStyle("-fx-text-fill: #F1F5F9; -fx-font-weight: bold;");
         return lbl;
     }
 
@@ -420,10 +424,10 @@ public class TechSurView  extends VBox{
     private String colorPorEstado(String estado){
         return switch (normalizarEstado(estado)){
             case "Recibido" -> "#2B5B84";
-            case "En diagnostico" -> "#5B3A82";
+            case "En diagnóstico" -> "#5B3A82";
             case "En reparación" -> "#9A5B13";
             case "Listo" -> "#1E6B4B";
-            case "Entragado" -> "#3A3F47";
+            case "Entregado" -> "#3A3F47";
             default -> "#2B5B84";
         };
     }
@@ -436,7 +440,7 @@ public class TechSurView  extends VBox{
 
         for (Dispositivo d : dispositivoobs) {
             String est = normalizarEstado(d.getEstado());
-            if ("Entragado".equals(est)) {
+            if ("Entregado".equals(est)) {
                 entregados++;
             }else if ("Listo".equals(est)) {
                 listos++;
@@ -458,7 +462,6 @@ public class TechSurView  extends VBox{
 
         TextField txtRut = new TextField();
         txtRut.setPromptText("Rut (Ej: 11.111.111-1)");
-
         TextField txtNombre = new TextField();
         txtNombre.setPromptText("Nombre");
 
@@ -482,22 +485,22 @@ public class TechSurView  extends VBox{
         grid.setVgap(8);
         grid.setStyle("-fx-background-color: #1A202C; -fx-background-radius: 6;");
 
-        grid.add(new Label("Rut"), 0, 0);
+        grid.add(etiquetaClara("Rut"), 0, 0);
         grid.add(txtRut, 1, 0);
-        grid.add(new Label("Nombre"), 2, 0);
+        grid.add(etiquetaClara("Nombre"), 2, 0);
         grid.add(txtNombre, 3, 0);
 
-        grid.add(new Label("Apellido Paterno"), 0, 1);
+        grid.add(etiquetaClara("Apellido Paterno"), 0, 1);
         grid.add(txtApellidoPaterno, 1, 1);
-        grid.add(new Label("Apellido Materno"), 2, 1);
+        grid.add(etiquetaClara("Apellido Materno"), 2, 1);
         grid.add(txtApellidoMaterno, 3, 1);
 
-        grid.add(new Label("Teléfono"), 0, 2);
+        grid.add(etiquetaClara("Teléfono"), 0, 2);
         grid.add(txtTelefono, 1, 2);
-        grid.add(new Label("Correo Principal"), 2, 2);
+        grid.add(etiquetaClara("Correo Principal"), 2, 2);
         grid.add(txtCorrecoPrincipal, 3, 2);
 
-        grid.add(new Label("Correo Secundario"), 0, 3);
+        grid.add(etiquetaClara("Correo Secundario"), 0, 3);
         grid.add(txtCorreoSecundario, 1, 3);
 
         Button btnRegistrar = new Button("Registrar Clientes");
@@ -510,7 +513,8 @@ public class TechSurView  extends VBox{
                 txtTelefono.getText().trim(),
                 txtCorrecoPrincipal.getText().trim(),  
                 txtCorreoSecundario.getText().trim());
-
+                btnRegistrar.setStyle("-fx-background-color: #2B5B84; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 14; -fx-background-radius: 5; -fx-cursor: hand;");
+        
             if (registro){
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Cliente registrado");
                 refrescarClientes();
@@ -521,6 +525,7 @@ public class TechSurView  extends VBox{
 
         Button btnRefrescarClientes = new Button("Actualizar lista");
         btnRefrescarClientes.setOnAction(e -> refrescarClientes());
+        btnRefrescarClientes.setStyle("-fx-background-color: #263042; -fx-text-fill: #E2E8F0; -fx-padding: 6 14; -fx-background-radius: 5; -fx-cursor: hand;");
 
         listaClientes.setCellFactory(lv -> new ListCell<>(){
 
@@ -529,18 +534,34 @@ public class TechSurView  extends VBox{
                 super.updateItem(item, empty);
                 if (empty || item == null) {
                     setText(null);
-                    setStyle("-fx-background-color: transparent;");
+                    setStyle("-fx-background-color: #1A202C;");
                 }else{
-                    setText(item.getRut() + " | " + item.getNombre() + " | " + item.getApellidoPaterno() 
-                    + item.getApelldidoMaterno() + " | " + item.getTelefono() + " | " + item.getCorreoPrincipal() + " | " + item.getCorreoRespaldo());
-                    setStyle("-fx-background-color: #1A202C; -fx-text-fill: #E2E8F0; -fx-padding: 6 10;");
-                }
+                    String NombreCompleto = item.getNombre() + " " + item.getApellidoPaterno() + (item.getApelldidoMaterno() != null && !item.getApelldidoMaterno().isBlank() ? " " + item.getApelldidoMaterno() : "");
+                    String resplado = (item.getCorreoRespaldo() != null && !item.getCorreoRespaldo().isBlank()) ? " | Respaldo: " + item.getCorreoRespaldo() : " ";        
+                    
+                    setText("RUT: " + item.getRut()
+                    + " |  " + NombreCompleto
+                    + " |  Tel: " + item.getTelefono()
+                    + " |  " + item.getCorreoPrincipal() + resplado); 
+                    }
+
+                    String fondo = isSelected() ? "#2B5B84" : "#1A202C";
+                    setStyle("-fx-background-color: " + fondo + ";"
+                    + "-fx-text-fill: #F1F5F9;"
+                    + "-fx-font-size: 12.5px"
+                    + "-fx-padding: 9 12" 
+                    + "-fx-border-color: transparent transparent #2A3446 transparent;" 
+                    + "-fx-border-width: 0 0 1 0" 
+                    );
             }
         });
-
+    
         listaClientes.setStyle("-fx-background-color: #1A202C; -fx-control-inner-background: #1A202C;");
+        HBox btnCliente = new HBox(8, btnRegistrar, btnRefrescarClientes);
+        btnCliente.setAlignment(Pos.CENTER_LEFT);
+
         VBox.setVgrow(listaClientes, Priority.ALWAYS);
-        panel.getChildren().addAll(grid, new HBox(8, btnRegistrar, btnRefrescarClientes, listaClientes));
+        panel.getChildren().addAll(grid, btnCliente, listaClientes);
         return panel;
     }
 
