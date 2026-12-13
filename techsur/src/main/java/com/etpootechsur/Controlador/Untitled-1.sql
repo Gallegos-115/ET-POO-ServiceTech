@@ -1,0 +1,5 @@
+ALTER SESSION SET CONTAINER = FREEPDB1;
+
+CREATE USER Usuario_Desarrollador_Docker IDENTIFIED BY "123456";
+GRANT CONNECT, RESOURCE TO Usuario_Desarrollador_Docker;
+ALTER USER Usuario_Desarrollador_Docker QUOTA UNLIMITED ON USERS;

@@ -2,14 +2,14 @@ package com.etpootechsur.Model;
 
 public class Consola extends Dispositivo {
     private String Generacion;
-    private Boolean TieneLectorDisco;
+    private Boolean TieneLectorDisco = false;
     private int MandosIncluidos;
 
     public Consola(String id, String marca, String modelo, int añodefrabricacion, String estado,
         Double costobasediagnostico, String generacion, Boolean tieneLectorDisco, int mandosIncluidos) {
         super(id, marca, modelo, añodefrabricacion, estado, costobasediagnostico);
         Generacion = generacion;
-        TieneLectorDisco = tieneLectorDisco;
+        TieneLectorDisco = tieneLectorDisco != null ? tieneLectorDisco : false;
         MandosIncluidos = mandosIncluidos;
     }
 
@@ -26,7 +26,7 @@ public class Consola extends Dispositivo {
     }
 
     public void setTieneLectorDisco(Boolean tieneLectorDisco) {
-        TieneLectorDisco = tieneLectorDisco;
+        TieneLectorDisco = tieneLectorDisco != null ? tieneLectorDisco : false;
     }
 
     public int getMandosIncluidos() {
@@ -44,21 +44,23 @@ public class Consola extends Dispositivo {
 
     @Override 
     public double calcularPresupuestoReparacion(){
-        double ExtraLector = TieneLectorDisco ? 12000 : 6000;
+        boolean conLector = Boolean.TRUE.equals(TieneLectorDisco);
+        double ExtraLector = conLector ? 12000 : 6000;
         double ExtraMandos = MandosIncluidos * 4000.0;
         return getCostoBaseDiagnostico() + ExtraLector + ExtraMandos;
     }
 
     @Override 
     public String getDetalles(){
-        String lector = TieneLectorDisco ? "Con lector" : "Digital";
+        boolean conLector = Boolean.TRUE.equals(TieneLectorDisco);
+        String lector = conLector ? "Con lector" : "Digital";
         return  "Generación: " + getGeneracion() + " | " + lector + " | Mandos: " + getMandosIncluidos();
     }
 
     @Override
     public int obtenerDiaGarantia(){
         if("Entregado".equalsIgnoreCase(getEstado())){
-            if(TieneLectorDisco != null && TieneLectorDisco){
+            if(Boolean.TRUE.equals(TieneLectorDisco)){
                 return 60;
             }
             return 45;

@@ -3,14 +3,14 @@ package com.etpootechsur.Model;
 public class Smartphone extends Dispositivo {
     private int Almacenamiento;
     private int EstadoBateriaPorcentaje;
-    private Boolean Soporte5G;
+    private Boolean Soporte5G = false;
 
     public Smartphone(String id, String marca, String modelo, int añodefrabricacion, String estado,
         Double costobasediagnostico, int almacenamiento, int estadoBaeriaPorcentaje, Boolean soporte5g) {
         super(id, marca, modelo, añodefrabricacion, estado, costobasediagnostico);
         Almacenamiento = almacenamiento;
         EstadoBateriaPorcentaje = estadoBaeriaPorcentaje;
-        Soporte5G = soporte5g;
+        Soporte5G = soporte5g != null ? soporte5g : false;
     }
 
     public int getAlmacenamiento() {
@@ -52,14 +52,14 @@ public class Smartphone extends Dispositivo {
 
     @Override 
     public String getDetalles(){
-        String red5G = Soporte5G ? "Sí" : "NO";
+        String red5G = Boolean.TRUE.equals(Soporte5G) ? "Sí" : "No";
         return "Almcanamiento: " + getAlmacenamiento() + " GB | " + " Batería: " + getEstadoBaeriaPorcentaje() + "% | 5G: " + red5G;
     }
 
     @Override
     public int obtenerDiaGarantia(){
         if ("Entregado".equalsIgnoreCase(getEstado())) {
-            if(Soporte5G != null && Soporte5G){
+            if(Boolean.TRUE.equals(Soporte5G)){
                 return 60;
             }
             return 30;

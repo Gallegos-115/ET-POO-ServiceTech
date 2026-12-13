@@ -12,8 +12,8 @@ import com.etpootechsur.Model.Cliente;
 public class DaoCliente {
 
     public boolean guardar(Cliente c) {
-        String sql = "INSERT INTO CLIENTE (rut, nombre, apellidopaterno, apellidomaterno, telefono, "
-                + "correo, correorespaldo) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO CLIENTE (RUT, NOMBRE, APELLIDOPATERNO, APELLIDOMATERNO, TELEFONO, "
+                + "CORREO, CORREORESPALDO) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = ConexionTechSur.obtenerConexion();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -21,7 +21,7 @@ public class DaoCliente {
             ps.setString(1, c.getRut());
             ps.setString(2, c.getNombre());
             ps.setString(3, c.getApellidoPaterno());
-            ps.setString(4, c.getApellidoPaterno());
+            ps.setString(4, c.getApelldidoMaterno());
             ps.setString(5, c.getTelefono());
             ps.setString(6, c.getCorreoPrincipal());
             ps.setString(7, c.getCorreoRespaldo());
@@ -35,16 +35,17 @@ public class DaoCliente {
 
     public ArrayList<Cliente> obtenerTodos() {
         ArrayList<Cliente> lista = new ArrayList<>();
-        String sql = "SELECT * FROM CLIENTE ORDER BY rut";
+        String sql = "SELECT RUT, NOMBRE, APELLIDOPATERNO, APELLIDOMATERNO, TELEFONO, CORREO, CORREORESPALDO " 
+                    + "FROM CLIENTE ORDER BY RUT";
 
         try (Connection conn = ConexionTechSur.obtenerConexion();
                 PreparedStatement ps = conn.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                lista.add(new Cliente(rs.getString("rut"), rs.getString("nombre"),
-                        rs.getString("apellidopaterno"), rs.getString("apellidomaterno"),
-                        rs.getString("telefono"), rs.getString("correo"), rs.getString("correorespaldo")));
+                lista.add(new Cliente(rs.getString("RUT"), rs.getString("NOMBRE"),
+                        rs.getString("APELLIDOPATERNO"), rs.getString("APELLIDOMATERNO"),
+                        rs.getString("TELEFONO"), rs.getString("CORREO"), rs.getString("CORREORESPALDO")));
             }
 
         } catch (SQLException error) {
@@ -54,8 +55,8 @@ public class DaoCliente {
     }
 
     public boolean actualizar(Cliente c) {
-        String sql = "UPDATE CLIENTE SET nombre = ?, apellidopaterno = ?, apellidomaterno = ?, "
-                + "telefono = ?, correo = ?, correorespaldo = ? WHERE rut = ?";
+        String sql = "UPDATE CLIENTE SET NOMBRE = ?, APELLIDOPATERNO = ?, APELLIDOMATERNO = ?, "
+                + "TELEFONO = ?, CORREO = ?, CORREORESPALDO = ? WHERE RUT = ?";
 
         try (Connection conn = ConexionTechSur.obtenerConexion();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -76,7 +77,7 @@ public class DaoCliente {
     }
 
     public boolean eliminar(String rut) {
-        String sql = "DELETE FROM CLIENTE WHERE rut = ?";
+        String sql = "DELETE FROM CLIENTE WHERE RUT = ?";
 
         try (Connection conn = ConexionTechSur.obtenerConexion();
                 PreparedStatement ps = conn.prepareStatement(sql)) {

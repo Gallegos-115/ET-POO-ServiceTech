@@ -6,9 +6,9 @@ import com.etpootechsur.Dao.DaoCliente;
 import com.etpootechsur.Model.Cliente;
 
 public class ControllerCliente {
-    private DaoCliente daoCliente;
+    private final DaoCliente daoCliente;
 
-    public void ClienteController() {
+    public ControllerCliente() {
         this.daoCliente = new DaoCliente();
     }
 
